@@ -21,6 +21,7 @@ Not sure which to pick? If you just want high-quality WAV files, use the first o
 2. **Turn off "Ask where to save each file"** in your browser's download settings. Otherwise you'll get a Save As popup for every single song.
    - Chrome/Edge: Settings → Downloads → switch off *"Ask where to save each file before downloading"*
 3. **Log in to Suno** in that browser. The script downloads using *your* account, so it can only grab songs you have access to.
+4. **Use a workspace.** These scripts have only been tested on **workspace** pages. For best results, move the tracks you want into a single workspace and run the script from there.
 
 > **Note on WAV files:** WAV downloads use Suno's own "export WAV" feature, so they're only available if your Suno plan includes WAV export. MP3s work on any plan.
 
@@ -28,9 +29,11 @@ Not sure which to pick? If you just want high-quality WAV files, use the first o
 
 ## How to use it (step by step)
 
-### 1. Open your song list on Suno
+### 1. Open your workspace on Suno
 
-Go to [suno.com](https://suno.com) and open the page that lists the songs you want — your **Library**, a **workspace**, or a **playlist**. Make sure you can see your songs on screen.
+Go to [suno.com](https://suno.com) and open the **workspace** containing the songs you want to download. Make sure you can see your songs on screen. (The scripts may also work on Library or playlist pages, but they've only been tested on workspaces — see *Before you start*.)
+
+> **Heads up — the player counts too:** if a song is open in the player at the bottom of the page, the script will grab that song as well, even if it isn't part of the workspace. Don't want it included? Refresh the page before running the script — that clears the player, so only the songs in the workspace get downloaded.
 
 ### 2. Open the browser Console
 
@@ -110,6 +113,9 @@ Your browser blocked multiple downloads. Look for a blocked-download icon near t
 
 **A Save As window pops up for every file**
 Turn off "Ask where to save each file" in your browser's download settings (see *Before you start*).
+
+**It downloaded a song that isn't in my workspace**
+That song was probably open in the player at the bottom of the page — the script picks that up too. Refresh the page (which clears the player) and run the script again.
 
 **It found fewer songs than I have**
 Very long libraries may need more scrolling. In the script, raise `MAX_TOTAL_SCROLLS` (e.g. from `300` to `1000`) and run it again.
